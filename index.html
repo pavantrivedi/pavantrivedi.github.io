@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pavan Trivedi, Senior DevOps Engineer</title>
+  <meta name="description" content="Senior DevOps engineer in Gujarat, India. AWS and Azure, Terraform, Kubernetes, GitOps, observability and self-hosted LLM inference, with every project verified by CI.">
+  <meta property="og:title" content="Pavan Trivedi, Senior DevOps Engineer">
+  <meta property="og:description" content="Six open-source infrastructure projects, each one deployed and tested by CI on every push.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pavantrivedi.github.io/">
+  <meta property="og:image" content="https://pavantrivedi.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="top">
+    <a class="name" href="#">Pavan Trivedi</a>
+    <nav aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+      <h1 id="hero-title">I make deployments boring.</h1>
+      <p class="lede">
+        Senior DevOps engineer in Gujarat, India. I build the platforms that let teams ship to AWS and Azure
+        without surprises: infrastructure as code, Kubernetes, delivery pipelines, monitoring, and now
+        self-hosted LLM inference.
+      </p>
+      <p class="lede quiet">
+        Everything below is open source, and every project is deployed and tested by CI on each push.
+        The status lights are live.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#work">See the projects</a>
+        <a class="button" href="mailto:pavantrivedi2001@gmail.com">Email me</a>
+      </div>
+      </div>
+      <figure class="pipeline-wrap">
+        <figcaption>The six projects, as one delivery pipeline</figcaption>
+        <ol class="pipeline">
+          <li style="--i:0">
+            <a href="#p-terraform">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="stage">Provision</span>
+              <span class="repo">aws-terraform-foundation</span>
+            </a>
+          </li>
+          <li style="--i:1">
+            <a href="#p-cicd">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="stage">Build and scan</span>
+              <span class="repo">cicd-pipelines</span>
+            </a>
+          </li>
+          <li style="--i:2">
+            <a href="#p-gitops">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="stage">Deliver</span>
+              <span class="repo">k8s-gitops-platform</span>
+            </a>
+          </li>
+          <li style="--i:3">
+            <a href="#p-ansible">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="stage">Harden</span>
+              <span class="repo">ansible-server-baseline</span>
+            </a>
+          </li>
+          <li style="--i:4">
+            <a href="#p-observability">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="stage">Observe</span>
+              <span class="repo">observability-stack</span>
+            </a>
+          </li>
+          <li style="--i:5">
+            <a href="#p-llm">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="stage">Serve models</span>
+              <span class="repo">llm-inference-platform</span>
+            </a>
+          </li>
+        </ol>
+      </figure>
+    </section>
+
+
+    <section id="work" class="work" aria-labelledby="work-title">
+      <h2 id="work-title">Projects</h2>
+      <p class="section-note">Each one answers a question a hiring team asks: can this person build it, and can they prove it works?</p>
+
+      <article class="project featured" id="p-llm">
+        <div class="project-head">
+          <h3>llm-inference-platform</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/llm-inference-platform/actions/workflows/ci.yml/badge.svg" alt="CI status for llm-inference-platform" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">Self-hosted LLM inference on Kubernetes, run like a production service. An OpenAI-compatible gateway puts API keys, per-client rate limits, a model allow-list and token-level metrics in front of an Ollama model server.</p>
+        <ul class="proof">
+          <li>CI deploys the stack to Kubernetes, pulls a real model and sends real prompts</li>
+          <li>A k6 load test fails the build if p95 latency or the error rate misses the SLO</li>
+          <li>25 unit tests behind a 90% coverage gate; alert rules unit-tested with promtool</li>
+        </ul>
+        <p class="stack">Python, FastAPI, Helm, Ollama, Prometheus, k6, Trivy</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/llm-inference-platform">Code</a><a href="https://github.com/pavantrivedi/llm-inference-platform/actions">CI runs</a></p>
+      </article>
+
+      <article class="project" id="p-gitops">
+        <div class="project-head">
+          <h3>k8s-gitops-platform</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/k8s-gitops-platform/actions/workflows/ci.yml/badge.svg" alt="CI status for k8s-gitops-platform" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">A GitOps reference platform: a hardened Helm chart, a Kustomize namespace baseline and Argo CD app-of-apps. Dev syncs automatically; production changes arrive through a reviewed pull request.</p>
+        <ul class="proof">
+          <li>Every push installs the chart on a kind cluster with the restricted Pod Security Standard enforced</li>
+          <li>Rendered manifests and Argo CD resources are schema-checked with kubeconform</li>
+        </ul>
+        <p class="stack">Kubernetes, Helm, Kustomize, Argo CD, NetworkPolicy</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/k8s-gitops-platform">Code</a><a href="https://github.com/pavantrivedi/k8s-gitops-platform/actions">CI runs</a></p>
+      </article>
+
+      <article class="project" id="p-observability">
+        <div class="project-head">
+          <h3>observability-stack</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/observability-stack/actions/workflows/ci.yml/badge.svg" alt="CI status for observability-stack" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">Prometheus, Alertmanager and Grafana built around SLO alerting: multi-window, multi-burn-rate alerts on an error budget instead of raw thresholds, with a runbook for every alert.</p>
+        <ul class="proof">
+          <li>Alert behaviour is unit-tested, including that alerts clear quickly after recovery</li>
+          <li>CI starts the whole stack and proves an alert reaches its receiver</li>
+        </ul>
+        <p class="stack">Prometheus, Alertmanager, Grafana, Docker Compose</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/observability-stack">Code</a><a href="https://github.com/pavantrivedi/observability-stack/actions">CI runs</a></p>
+      </article>
+
+      <article class="project" id="p-terraform">
+        <div class="project-head">
+          <h3>aws-terraform-foundation</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml/badge.svg" alt="CI status for aws-terraform-foundation" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">Reusable Terraform modules for an AWS VPC, an Application Load Balancer and an Auto Scaling group: no SSH, IMDSv2 enforced, encrypted volumes.</p>
+        <ul class="proof">
+          <li>Every change is formatted, validated, linted with TFLint and scanned with Checkov</li>
+        </ul>
+        <p class="stack">Terraform, AWS, TFLint, Checkov</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/aws-terraform-foundation">Code</a><a href="https://github.com/pavantrivedi/aws-terraform-foundation/actions">CI runs</a></p>
+      </article>
+
+      <article class="project" id="p-cicd">
+        <div class="project-head">
+          <h3>cicd-pipelines</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/cicd-pipelines/actions/workflows/ci.yml/badge.svg" alt="CI status for cicd-pipelines" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">A reusable build, scan and push workflow for GitHub Actions, with equivalent Jenkins and Azure Pipelines templates. Images that carry fixable high or critical vulnerabilities never reach the registry.</p>
+        <ul class="proof">
+          <li>The demo service is tested, built, scanned with Trivy and pushed only when clean</li>
+        </ul>
+        <p class="stack">GitHub Actions, Jenkins, Azure Pipelines, Docker, Trivy</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/cicd-pipelines">Code</a><a href="https://github.com/pavantrivedi/cicd-pipelines/actions">CI runs</a></p>
+      </article>
+
+      <article class="project" id="p-ansible">
+        <div class="project-head">
+          <h3>ansible-server-baseline</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/ansible-server-baseline/actions/workflows/ci.yml/badge.svg" alt="CI status for ansible-server-baseline" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">Ansible roles that bring a fresh Ubuntu server to a secure, monitored baseline: key-only SSH with lock-out guards, a default-deny firewall, fail2ban and node_exporter.</p>
+        <ul class="proof">
+          <li>CI converges a real Ubuntu machine, then runs again and fails unless nothing changed</li>
+          <li>ansible-lint passes on the strict production profile</li>
+        </ul>
+        <p class="stack">Ansible, Ubuntu, ufw, fail2ban, systemd</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/ansible-server-baseline">Code</a><a href="https://github.com/pavantrivedi/ansible-server-baseline/actions">CI runs</a></p>
+      </article>
+    </section>
+
+    <section class="principles" aria-labelledby="principles-title">
+      <h2 id="principles-title">How I work</h2>
+      <dl>
+        <div>
+          <dt>Prove it in the pipeline</dt>
+          <dd>If a check matters, it runs on every change. A green build should mean the thing works, not that it compiled.</dd>
+        </div>
+        <div>
+          <dt>Secure by default</dt>
+          <dd>Non-root containers, least-privilege networking, pinned versions, scanned images. The safe option is the easy one.</dd>
+        </div>
+        <div>
+          <dt>Alert on what users feel</dt>
+          <dd>Page on error budgets and real symptoms. Everything else is a ticket or a dashboard.</dd>
+        </div>
+        <div>
+          <dt>Write down the trade-offs</dt>
+          <dd>Every project lists what it does not do yet. Knowing the limits is part of the engineering.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="experience" class="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when"><time datetime="2026-06">June 2026</time> to now</p>
+          <h3>Senior DevOps Engineer, Infynno Solutions LLP</h3>
+        </li>
+        <li>
+          <p class="when"><time datetime="2025-10">October 2025</time> to <time datetime="2026-06">June 2026</time></p>
+          <h3>Freelance DevOps engineer</h3>
+        </li>
+        <li>
+          <p class="when">Before October 2025</p>
+          <h3>CAXSOL, Biztech and Zyapaar</h3>
+        </li>
+      </ol>
+      <p class="education">B.E. in Computer Engineering, Gujarat Technological University, 2022. Diploma in Computer Engineering, 2019.</p>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Hiring for platform, DevOps or SRE?</h2>
+      <p>I'm open to senior roles and contract work, in India or remote.</p>
+      <p class="contact-links">
+        <a class="button primary" href="mailto:pavantrivedi2001@gmail.com">pavantrivedi2001@gmail.com</a>
+        <a class="button" href="https://github.com/pavantrivedi">GitHub profile</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Static HTML and CSS on GitHub Pages. No trackers, no frameworks.</p>
+  </footer>
+</body>
+</html>
