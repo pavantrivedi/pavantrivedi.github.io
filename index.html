@@ -104,11 +104,11 @@
           <h3>llm-inference-platform</h3>
           <img class="badge" src="https://github.com/pavantrivedi/llm-inference-platform/actions/workflows/ci.yml/badge.svg" alt="CI status for llm-inference-platform" width="98" height="20" loading="lazy">
         </div>
-        <p class="summary">Self-hosted LLM inference on Kubernetes, run like a production service. An OpenAI-compatible gateway puts API keys, per-client rate limits, a model allow-list and token-level metrics in front of an Ollama model server.</p>
+        <p class="summary">Self-hosted LLM inference on Kubernetes, run like a production service. An OpenAI-compatible gateway, with streaming, puts API keys, per-client rate limits, a model allow-list and token-level metrics, including time to first token, in front of an Ollama model server.</p>
         <ul class="proof">
           <li>CI deploys the stack to Kubernetes, pulls a real model and sends real prompts</li>
           <li>A k6 load test fails the build if p95 latency or the error rate misses the SLO</li>
-          <li>25 unit tests behind a 90% coverage gate; alert rules unit-tested with promtool</li>
+          <li>44 unit tests behind a 90% coverage gate, including streaming and mid-stream failures; alert rules unit-tested with promtool</li>
         </ul>
         <p class="stack">Python, FastAPI, Helm, Ollama, Prometheus, k6, Trivy</p>
         <p class="links"><a href="https://github.com/pavantrivedi/llm-inference-platform">Code</a><a href="https://github.com/pavantrivedi/llm-inference-platform/actions">CI runs</a></p>
