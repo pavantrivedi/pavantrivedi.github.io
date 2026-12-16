@@ -445,6 +445,12 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+.role-note {
+  margin: 0.35rem 0 0;
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
 .education {
   margin: 0;
   max-width: var(--measure);

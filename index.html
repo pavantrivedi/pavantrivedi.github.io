@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pavan Trivedi, Senior DevOps Engineer</title>
-  <meta name="description" content="Senior DevOps engineer in Gujarat, India. AWS and Azure, Terraform, Kubernetes, GitOps, observability and self-hosted LLM inference, with every project verified by CI.">
+  <meta name="description" content="Senior DevOps engineer in Ahmedabad, India. Azure and AWS, Terraform, Kubernetes, GitOps, observability and self-hosted LLM inference, with every project verified by CI.">
   <meta property="og:title" content="Pavan Trivedi, Senior DevOps Engineer">
-  <meta property="og:description" content="Six open-source infrastructure projects, each one deployed and tested by CI on every push.">
+  <meta property="og:description" content="Seven open-source infrastructure projects, each one deployed and tested by CI on every push.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pavantrivedi.github.io/">
   <meta property="og:image" content="https://pavantrivedi.github.io/assets/og.png">
@@ -32,7 +32,7 @@
       <div class="hero-text">
       <h1 id="hero-title">I make deployments boring.</h1>
       <p class="lede">
-        Senior DevOps engineer in Gujarat, India. I build the platforms that let teams ship to AWS and Azure
+        Senior DevOps engineer in Ahmedabad, India. I build the platforms that let teams ship to Azure and AWS
         without surprises: infrastructure as code, Kubernetes, delivery pipelines, monitoring, and now
         self-hosted LLM inference.
       </p>
@@ -46,13 +46,13 @@
       </div>
       </div>
       <figure class="pipeline-wrap">
-        <figcaption>The six projects, as one delivery pipeline</figcaption>
+        <figcaption>The projects, as one delivery pipeline</figcaption>
         <ol class="pipeline">
           <li style="--i:0">
-            <a href="#p-terraform">
+            <a href="#p-azure">
               <span class="dot" aria-hidden="true"></span>
               <span class="stage">Provision</span>
-              <span class="repo">aws-terraform-foundation</span>
+              <span class="repo">azure-aks-landing-zone, aws-terraform-foundation</span>
             </a>
           </li>
           <li style="--i:1">
@@ -112,6 +112,20 @@
         </ul>
         <p class="stack">Python, FastAPI, Helm, Ollama, Prometheus, k6, Trivy</p>
         <p class="links"><a href="https://github.com/pavantrivedi/llm-inference-platform">Code</a><a href="https://github.com/pavantrivedi/llm-inference-platform/actions">CI runs</a></p>
+      </article>
+
+      <article class="project" id="p-azure">
+        <div class="project-head">
+          <h3>azure-aks-landing-zone</h3>
+          <img class="badge" src="https://github.com/pavantrivedi/azure-aks-landing-zone/actions/workflows/terraform-ci.yml/badge.svg" alt="CI status for azure-aks-landing-zone" width="98" height="20" loading="lazy">
+        </div>
+        <p class="summary">A hub-and-spoke Azure environment in Terraform for running a product on AKS: Application Gateway WAF in front, a private-only data tier, Azure Policy guard rails and budget alerts. Dev and prod come from the same code, and nothing authenticates with a password or key.</p>
+        <ul class="proof">
+          <li>Every change is formatted, validated, linted with TFLint and scanned with Checkov</li>
+          <li>Azure DevOps promotes dev to prod through an approval gate over OIDC</li>
+        </ul>
+        <p class="stack">Azure, AKS, Terraform, Azure DevOps, Entra ID, Key Vault, PostgreSQL</p>
+        <p class="links"><a href="https://github.com/pavantrivedi/azure-aks-landing-zone">Code</a><a href="https://github.com/pavantrivedi/azure-aks-landing-zone/actions">CI runs</a></p>
       </article>
 
       <article class="project" id="p-gitops">
@@ -217,8 +231,13 @@
           <h3>Freelance DevOps engineer</h3>
         </li>
         <li>
-          <p class="when">Before October 2025</p>
-          <h3>CAXSOL, Biztech and Zyapaar</h3>
+          <p class="when">Until <time datetime="2025-10">October 2025</time></p>
+          <h3>CAXSOL</h3>
+          <p class="role-note">Cut deployment time by 60% with Azure DevOps CI/CD and moved AKS releases to blue-green deployments with zero downtime.</p>
+        </li>
+        <li>
+          <p class="when">Earlier</p>
+          <h3>Biztech and Zyapaar</h3>
         </li>
       </ol>
       <p class="education">B.E. in Computer Engineering, Gujarat Technological University, 2022. Diploma in Computer Engineering, 2019.</p>
