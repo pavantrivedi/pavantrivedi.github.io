@@ -139,6 +139,7 @@
         <ul class="proof">
           <li>Every push installs the chart on a kind cluster with the restricted Pod Security Standard enforced</li>
           <li>Rendered manifests and Argo CD resources are schema-checked with kubeconform</li>
+          <li>NetworkPolicy is tested both ways: an allowed client connects, everything else is blocked</li>
         </ul>
         <p class="stack">Kubernetes, Helm, Kustomize, Argo CD, NetworkPolicy</p>
         <p class="links"><a href="https://github.com/pavantrivedi/k8s-gitops-platform">Code</a><a href="https://github.com/pavantrivedi/k8s-gitops-platform/actions">CI runs</a></p>
@@ -153,6 +154,7 @@
         <ul class="proof">
           <li>Alert behaviour is unit-tested, including that alerts clear quickly after recovery</li>
           <li>CI starts the whole stack and proves an alert reaches its receiver</li>
+          <li>Alert routing is tested with amtool, and a Grafana screenshot is taken by CI from a live run</li>
         </ul>
         <p class="stack">Prometheus, Alertmanager, Grafana, Docker Compose</p>
         <p class="links"><a href="https://github.com/pavantrivedi/observability-stack">Code</a><a href="https://github.com/pavantrivedi/observability-stack/actions">CI runs</a></p>
@@ -165,7 +167,7 @@
         </div>
         <p class="summary">Reusable Terraform modules for an AWS VPC, an Application Load Balancer and an Auto Scaling group: no SSH, IMDSv2 enforced, encrypted volumes.</p>
         <ul class="proof">
-          <li>Every change is formatted, validated, linted with TFLint and scanned with Checkov</li>
+          <li>Every change is formatted, validated, linted with TFLint and scanned with Checkov; any finding fails the build</li>
         </ul>
         <p class="stack">Terraform, AWS, TFLint, Checkov</p>
         <p class="links"><a href="https://github.com/pavantrivedi/aws-terraform-foundation">Code</a><a href="https://github.com/pavantrivedi/aws-terraform-foundation/actions">CI runs</a></p>
@@ -176,9 +178,10 @@
           <h3>cicd-pipelines</h3>
           <img class="badge" src="https://github.com/pavantrivedi/cicd-pipelines/actions/workflows/ci.yml/badge.svg" alt="CI status for cicd-pipelines" width="98" height="20" loading="lazy">
         </div>
-        <p class="summary">A reusable build, scan and push workflow for GitHub Actions, with equivalent Jenkins and Azure Pipelines templates. Images that carry fixable high or critical vulnerabilities never reach the registry.</p>
+        <p class="summary">A reusable build, scan and push workflow for GitHub Actions, with equivalent Jenkins and Azure Pipelines templates. Images that carry fixable high or critical vulnerabilities never reach the registry, and every pushed image is signed.</p>
         <ul class="proof">
-          <li>The demo service is tested, built, scanned with Trivy and pushed only when clean</li>
+          <li>The demo service is tested, built, scanned with Trivy and pushed only when clean; the pushed image is the scanned one</li>
+          <li>Pushed images are signed with cosign (keyless) and carry a signed SBOM; the workflow verifies both</li>
         </ul>
         <p class="stack">GitHub Actions, Jenkins, Azure Pipelines, Docker, Trivy</p>
         <p class="links"><a href="https://github.com/pavantrivedi/cicd-pipelines">Code</a><a href="https://github.com/pavantrivedi/cicd-pipelines/actions">CI runs</a></p>
@@ -193,6 +196,7 @@
         <ul class="proof">
           <li>CI converges a real Ubuntu machine, then runs again and fails unless nothing changed</li>
           <li>ansible-lint passes on the strict production profile</li>
+          <li>CI moves SSH to port 2222 under socket activation with the lock-out guard on, then logs in over the new port</li>
         </ul>
         <p class="stack">Ansible, Ubuntu, ufw, fail2ban, systemd</p>
         <p class="links"><a href="https://github.com/pavantrivedi/ansible-server-baseline">Code</a><a href="https://github.com/pavantrivedi/ansible-server-baseline/actions">CI runs</a></p>
