@@ -14,9 +14,23 @@
   --line: #c5cec3;
   --pass: #1f883d;
   --pass-soft: #d9eedd;
+  color-scheme: light dark;
   --measure: 68ch;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Same hues, dark surfaces: follows the visitor's system setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151b17;
+    --surface: #1c231e;
+    --ink: #e8ede6;
+    --muted: #a3ada1;
+    --line: #3a443c;
+    --pass: #3fb950;
+    --pass-soft: #1f3a25;
+  }
 }
 
 *,
@@ -51,7 +65,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--pass);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -162,8 +176,8 @@ main > section {
 }
 
 .button.primary:hover {
-  background: var(--pass);
-  border-color: var(--pass);
+  background: var(--muted);
+  border-color: var(--muted);
 }
 
 /* Pipeline: the one moment of motion on the page ------------------------- */
@@ -333,7 +347,7 @@ h2 {
 .project.featured {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--pass);
+  border-left: 4px solid var(--ink);
   padding: 2rem clamp(1.25rem, 3vw, 2.25rem);
   margin-bottom: 1rem;
 }
@@ -428,8 +442,8 @@ h2 {
 }
 
 .timeline li:first-child::before {
-  background: var(--pass);
-  border-color: var(--pass);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .when {
